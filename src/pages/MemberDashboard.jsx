@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import api from '../utils/api';
+import api, { API_BASE_URL } from '../utils/api';
 
 export default function MemberDashboard() {
   const [profile, setProfile] = useState(null);
@@ -226,7 +226,7 @@ export default function MemberDashboard() {
                     <p className="text-sm text-slate-600 mt-2 leading-relaxed">{task.description}</p>
                     
                     {task.attachment_url && (
-                      <a href={`http://localhost:5000${task.attachment_url}`} target="_blank" rel="noreferrer" className="mt-3 text-xs bg-slate-50 text-slate-700 px-3 py-2 rounded-lg inline-flex items-center gap-2 border border-slate-200 font-semibold hover:bg-slate-100 transition-colors">
+                      <a href={`${API_BASE_URL}${task.attachment_url}`} target="_blank" rel="noreferrer" className="mt-3 text-xs bg-slate-50 text-slate-700 px-3 py-2 rounded-lg inline-flex items-center gap-2 border border-slate-200 font-semibold hover:bg-slate-100 transition-colors">
                         <svg className="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                         Download Format/Template Tugas
                       </a>
@@ -239,7 +239,7 @@ export default function MemberDashboard() {
                             <p className="text-xs text-slate-500 font-medium mb-1">Status Pengumpulan</p>
                             <span className={`px-3 py-1 rounded-full text-xs font-bold border ${submission.status === 'APPROVED' ? 'bg-emerald-100 text-emerald-700 border-emerald-200' : 'bg-amber-100 text-amber-700 border-amber-200'}`}>{submission.status}</span>
                           </div>
-                          <a href={`http://localhost:5000${submission.file_url}`} target="_blank" rel="noreferrer" className="text-sm font-semibold text-emerald-600 hover:text-emerald-700 underline">Lihat File</a>
+                          <a href={`${API_BASE_URL}${submission.file_url}`} target="_blank" rel="noreferrer" className="text-sm font-semibold text-emerald-600 hover:text-emerald-700 underline">Lihat File</a>
                         </div>
                       ) : (
                         <div>

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import api from '../utils/api';
+import api, { API_BASE_URL } from '../utils/api';
 
 export default function AdminDashboard() {
   const [members, setMembers] = useState([]);
@@ -276,7 +276,7 @@ export default function AdminDashboard() {
                       {t.description && <p className="text-xs text-slate-500 mt-1.5 leading-relaxed line-clamp-2">{t.description}</p>}
                       {t.attachment_url && (
                         <div className="mt-2">
-                         <a href={`http://localhost:5000${t.attachment_url}`} target="_blank" rel="noreferrer" className="text-[10px] text-emerald-700 font-bold bg-emerald-50 hover:bg-emerald-100 px-2 py-1 rounded-md border border-emerald-200 inline-flex items-center gap-1 transition-colors">
+                         <a href={`${API_BASE_URL}${t.attachment_url}`} target="_blank" rel="noreferrer" className="text-[10px] text-emerald-700 font-bold bg-emerald-50 hover:bg-emerald-100 px-2 py-1 rounded-md border border-emerald-200 inline-flex items-center gap-1 transition-colors">
                            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"></path></svg>
                            Lihat Lampiran
                          </a>
@@ -321,7 +321,7 @@ export default function AdminDashboard() {
                         <p className="font-medium text-slate-700">{sub.Task?.title}</p>
                       </td>
                       <td className="py-4 px-5">
-                        <a href={`http://localhost:5000${sub.file_url}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-emerald-600 hover:text-emerald-700 font-bold bg-emerald-50 px-3 py-1.5 rounded-lg transition-colors border border-emerald-100 text-xs">
+                        <a href={`${API_BASE_URL}${sub.file_url}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-emerald-600 hover:text-emerald-700 font-bold bg-emerald-50 px-3 py-1.5 rounded-lg transition-colors border border-emerald-100 text-xs">
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                           Lihat
                         </a>
@@ -538,7 +538,7 @@ export default function AdminDashboard() {
                                 <div key={sub.id} className="bg-slate-50 border border-slate-200 p-2.5 rounded-lg flex justify-between items-center">
                                   <div>
                                     <p className="text-xs font-bold text-slate-700">{sub.Task?.title}</p>
-                                    <a href={`http://localhost:5000${sub.file_url}`} target="_blank" rel="noreferrer" className="text-[10px] text-emerald-600 hover:underline mt-1 inline-block font-semibold">Lihat File</a>
+                                    <a href={`${API_BASE_URL}${sub.file_url}`} target="_blank" rel="noreferrer" className="text-[10px] text-emerald-600 hover:underline mt-1 inline-block font-semibold">Lihat File</a>
                                   </div>
                                   <div className="flex flex-col items-end gap-1.5">
                                     <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold border ${sub.status === 'APPROVED' ? 'bg-emerald-100 text-emerald-700 border-emerald-200' : sub.status === 'REJECTED' ? 'bg-rose-100 text-rose-700 border-rose-200' : 'bg-amber-100 text-amber-700 border-amber-200'}`}>
