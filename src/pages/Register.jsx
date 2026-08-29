@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import api from "../utils/api";
 
 export default function Register() {
+ const [fullName, setFullName] = useState("");
  const [email, setEmail] = useState("");
  const [password, setPassword] = useState("");
  const [error, setError] = useState("");
@@ -12,7 +13,7 @@ export default function Register() {
  const handleRegister = async (e) => {
   e.preventDefault();
   try {
-   await api.post("/auth/register", {email, password});
+   await api.post("/auth/register", {email, password, full_name: fullName});
    toast.success("Registrasi berhasil! Silakan login.");
    navigate("/login");
   } catch (err) {
@@ -41,6 +42,19 @@ export default function Register() {
     <form
      onSubmit={handleRegister}
      className="space-y-5">
+     <div>
+      <label className="block text-sm font-semibold text-slate-700 mb-1">
+       Nama Lengkap
+      </label>
+      <input
+       type="text"
+       value={fullName}
+       onChange={(e) => setFullName(e.target.value)}
+       className="w-full border-slate-200 border p-3 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all"
+       placeholder="Masukkan nama lengkap Anda"
+       required
+      />
+     </div>
      <div>
       <label className="block text-sm font-semibold text-slate-700 mb-1">
        Email
