@@ -408,6 +408,8 @@ export default function AdminDashboard() {
      </button>
     </div>
 
+    </div>
+    
     {/* Scrollable Content */}
     <div className="flex-1 overflow-y-auto custom-scrollbar p-6">
      <div className="max-w-7xl mx-auto space-y-8">
