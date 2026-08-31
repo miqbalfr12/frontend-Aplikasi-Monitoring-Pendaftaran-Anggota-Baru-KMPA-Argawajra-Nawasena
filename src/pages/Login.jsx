@@ -29,6 +29,7 @@ export default function Login() {
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
       <div className="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border border-slate-100">
         <div className="text-center mb-8">
+          <img src="/logo_kmpa.png" alt="Logo KMPA AWN" className="w-20 h-20 mx-auto mb-4 object-contain drop-shadow-sm" />
           <h2 className="text-3xl font-extrabold text-emerald-800">KMPA AWN</h2>
           <p className="text-slate-500 mt-2 text-sm">Portal Monitoring Pendaftaran Anggota Baru</p>
         </div>
