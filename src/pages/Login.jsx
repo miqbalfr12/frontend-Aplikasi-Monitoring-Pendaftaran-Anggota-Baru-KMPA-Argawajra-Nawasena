@@ -18,7 +18,7 @@ export default function Login() {
       if (res.data.user.role === 'ADMIN') {
         navigate('/admin');
       } else {
-        navigate('/member');
+        navigate('/calonanggota');
       }
     } catch (err) {
       setError(err.response?.data?.message || 'Login gagal');
