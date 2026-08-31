@@ -181,8 +181,9 @@ export default function MemberDashboard() {
     </div>
    </aside>
 
-   <main className="flex-1 overflow-y-auto custom-scrollbar flex flex-col">
-    <nav className="bg-white p-4 px-6 flex justify-between items-center shadow-sm sticky top-0 z-10 md:hidden">
+   <main className="flex-1 overflow-y-auto custom-scrollbar flex flex-col relative">
+    <div className="sticky top-0 z-10 md:hidden flex flex-col w-full">
+     <nav className="bg-white p-4 px-6 flex justify-between items-center shadow-sm">
      <div className="flex items-center gap-3">
       <img
        src="/logo_kmpa.png"
@@ -199,7 +200,7 @@ export default function MemberDashboard() {
     </nav>
 
     {/* Mobile Tab Nav */}
-    <div className="bg-white p-2 flex overflow-x-auto gap-2 shadow-sm md:hidden border-b border-slate-100">
+    <div className="bg-white p-2 flex overflow-x-auto gap-2 shadow-sm border-b border-slate-100 hide-scrollbar">
      <button
       onClick={() => setActiveTab("dashboard")}
       className={`whitespace-nowrap px-4 py-2 rounded-lg text-xs font-bold ${activeTab === "dashboard" ? "bg-emerald-100 text-emerald-700" : "bg-slate-50 text-slate-600"}`}>
@@ -218,6 +219,8 @@ export default function MemberDashboard() {
        {s.Stage?.name}
       </button>
      ))}
+    </div>
+
     </div>
 
     <div className="p-6 max-w-5xl mx-auto w-full">
